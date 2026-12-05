@@ -15,7 +15,7 @@ import type {
   Offer,
   Story,
 } from "../../types/content";
-import { a, b, cta, doc, h2, h3, i, img as image, p, ul } from "./rich.ts";
+import { a, b, cta, doc, h2, h3, i, img as image, p, quote, ul } from "./rich.ts";
 
 const id = (group: number, n: number) =>
   `00000000-0000-4000-8000-${String(group).padStart(4, "0")}${String(n).padStart(8, "0")}`;
@@ -971,6 +971,49 @@ export const offers: Offer[] = [
 /* ------------------------------------------------------------------ */
 
 export const stories: Story[] = [
+  {
+    id: id(30, 10),
+    title: "Tree 54: how the Squab team told our story in baubles",
+    slug: "squab-tree-leamington-christmas-tree-festival",
+    standfirst: "Jess and Daniela from the Squab team took a bare tree and a box of decorations to All Saints’ Church and turned them into Squab’s story: the family, the farm, our brands and the community that grew up around them.",
+    heroImageUrl: "/images/news/tree54-decorated-wide.webp",
+    heroImageAlt: "Squab Group’s decorated tree, number 54, at the Leamington Christmas Tree Festival, hung with orange Squab ribbon, clay tags, Q tiles and photos of the farm",
+    authorName: "The Squab Connect team",
+    categoryId: cat("meet-the-community"),
+    format: "standard",
+    status: "published",
+    featured: true,
+    publishedAt: "2026-12-05T09:00:00Z",
+    isDemo: false,
+    body: doc(
+      p(b("If you’ve been to the Leamington Christmas Tree Festival this year, you might have spotted tree number 54.")),
+      p("It’s Squab’s, and it was decorated by Jess and Daniela from the Squab team. As proud sponsors of this year’s festival, we wanted our tree to do more than sparkle. We wanted it to tell the story of who we are."),
+      h2("From a bare tree to tree 54"),
+      p("It started like every other tree in All Saints’ Parish Church: a real spruce in a hessian sack, waiting its turn among more than 60 others."),
+      image("A bare spruce tree in a hessian sack at All Saints’ Church, before decorating", "Before: tree 54 waiting for its turn.", "/images/news/tree54-bare.webp"),
+      p("Then came the box: fairy lights, red and white baubles, gold-tipped pine cones, jingle bells, a little Squab Group house and a tangle of orange Squab lanyards, all ready to be put to work."),
+      image("A box of Christmas decorations with orange Squab lanyards, red baubles, pine cones and a Squab Group house ornament", "The decorating kit, complete with Squab lanyards.", "/images/news/tree54-decorations-box.webp"),
+      h2("Rooted in tradition, growing for the future"),
+      quote("Squab Storage: Rooted in Tradition, Growing for the Future.", "The label on tree 54"),
+      p("That idea runs through every branch. Squab began as a family farm: the Evans family arrived at Squab Hall in 1933, and the farm buildings that once housed dairy cows and chickens were later repurposed for storage. The first Squab self store opened in 2007, and the business has grown from there."),
+      p("Hand-pressed clay tags tell that story piece by piece. There’s one for the ", b("Evans Family"), ", one for ", b("Windmill Farming"), " (the farming partnership with neighbouring families) and one for each of the Squab brands: ", b("Squab Storage"), ", ", b("Squab Workspace"), " and ", b("Squab Removals"), "."),
+      image("A white clay tag reading Squab Storage hanging on the tree", "Each Squab brand has its own hand-pressed clay tag.", "/images/news/tree54-tag-storage.webp"),
+      image("A white clay tag reading Squab Workspace hanging beside an orange ribbon and a small photo", undefined, "/images/news/tree54-tag-workspace.webp"),
+      h2("Photos from the farm and the road"),
+      p("Tied on with orange ribbon are small photographs from across Squab: a combine harvester bringing in the crop, Chesterton Windmill, sunrise over the fields and a Squab Removals lorry. Mini Squab Storage boxes sit among the branches, and orange Q tiles pick out our logo in Squab colours."),
+      image("A mini Squab Storage box and a photo of a combine harvester tied to the tree with orange ribbon", "Harvest time and a tiny Squab Storage box.", "/images/news/tree54-storage-box-harvest.webp"),
+      image("A red jingle bell on red and white ribbon below a strip of orange Squab Storage ribbon", undefined, "/images/news/tree54-bell-ribbon.webp"),
+      h2("Our values, hung on a tree"),
+      p("Two more tags carry the words that matter most to us. ", b("Transparency"), ", because Squab is committed to clear, honest pricing with no surprises. And ", b("Community"), ", because that’s what has grown up around Squab: the businesses, tenants, customers and neighbours who make it more than a place to store things."),
+      image("A white clay tag reading Community among spruce branches and fairy lights", "Community: the heart of the tree, and of Squab.", "/images/news/tree54-tag-community.webp"),
+      p("And of course there’s a robin, because no Christmas tree is complete without one."),
+      image("A robin decoration clipped to a branch of the tree, with fairy lights behind", undefined, "/images/news/tree54-robin.webp"),
+      h2("Come and see it"),
+      p("The festival runs until Sunday 6 December at All Saints’ Parish Church, Leamington Spa, with more than 60 decorated trees, music and festive fun, raising money for ARC. Look out for tree 54, and if you visit, we’d love to see your photos."),
+      p("A huge thank you to Jess and Daniela for all their hard work and creativity."),
+      cta("Festival opening times", "/events/leamington-christmas-tree-festival-2026"),
+    ),
+  },
   {
     id: id(30, 9),
     title: "Lighting Up Warwickshire: Christmas Tractor Runs Return for 2026",
