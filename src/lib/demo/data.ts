@@ -988,6 +988,7 @@ export const offers: Offer[] = [
         "£595 + VAT for the 2-hour introduction package (usually £695 + VAT). Editing isn’t included in the package, but YouNeek can quote for it if you’d like it.",
     }),
     redemptionUrl: "https://youneekproductions.co.uk/studio/",
+    imageUrl: "/images/perks/youneek-studio.webp",
   },
 ];
 
