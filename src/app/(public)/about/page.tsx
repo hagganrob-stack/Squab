@@ -85,10 +85,21 @@ export default function AboutPage() {
         description="Squab started as a family farm on Harbury Lane, just outside Leamington Spa. Nearly a century on, the Squab umbrella covers workspace, self storage, removals and the farm itself. The sites are home to hundreds of businesses and thousands of customers, and Squab Connect brings them together."
       />
 
-      {/* Squab's Journey board */}
-      <section aria-label="Squab's journey" className="bg-ink py-12 text-white sm:py-16">
+      {/* Our story: timeline and Squab's Journey board */}
+      <section aria-labelledby="story" className="bg-ink py-14 text-white sm:py-20">
         <div className="container-page reveal">
-          <figure>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-squab-300">Our story</p>
+          <h2 id="story" className="mt-3 max-w-2xl text-headline font-extrabold">From a Warwickshire farm to six sites</h2>
+          <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {timeline.map(([year, text]) => (
+              <li key={year} className="border-l-2 border-squab-500 pl-5">
+                <span className="font-display text-2xl font-extrabold text-squab-300">{year}</span>
+                <p className="mt-1 text-white/80">{text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <figure className="mt-14">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-squab-300">Squab&rsquo;s journey</p>
@@ -155,20 +166,6 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-      </Section>
-
-      <Section aria-labelledby="story" className="bg-ink text-white">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-squab-300">Our story</p>
-        <h2 id="story" className="mt-3 max-w-2xl text-headline font-extrabold">From a Warwickshire farm to six sites</h2>
-        <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {timeline.map(([year, text]) => (
-            <li key={year} className="border-l-2 border-squab-500 pl-5">
-              <span className="font-display text-2xl font-extrabold text-squab-300">{year}</span>
-              <p className="mt-1 text-white/80">{text}</p>
-            </li>
-          ))}
-        </ol>
-
       </Section>
 
       <Section aria-labelledby="what">
