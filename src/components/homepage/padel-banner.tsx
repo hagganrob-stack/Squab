@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 const stats = [
   ["3", "indoor courts"],
   ["7am–11pm", "seven days a week"],
-  ["Café", "& changing rooms"],
+  ["Pro shop", "refreshments & changing rooms"],
 ] as const;
 
 /** Big-news announcement for the approved padel centre at Squab Hall Farm. */
