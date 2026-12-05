@@ -29,7 +29,7 @@ export function PerksExplorer({ offers }: { offers: OfferWithBusiness[] }) {
 
   return (
     <div>
-      <SearchInput label="Search perks" placeholder="Search by business or offer — e.g. pilates, coffee, golf" value={query} onChange={update} className="max-w-2xl" />
+      <SearchInput label="Search perks" placeholder="Search by business or offer — e.g. golf, personal training" value={query} onChange={update} className="max-w-2xl" />
       <p className="mt-6 mb-5 text-sm font-medium text-stone-muted" aria-live="polite">
         {results.length} {results.length === 1 ? "offer" : "offers"}
       </p>

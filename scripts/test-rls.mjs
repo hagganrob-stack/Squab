@@ -39,8 +39,9 @@ const as = async (role, sub, sql) => {
 };
 const check = (name, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${name}`); if (!cond) process.exitCode = 1; };
 
+const liveOffers = (await db.query("select count(*)::int n from offers where status = 'published'")).rows[0].n;
 let r = await as("anon", null, "select count(*)::int n from offers");
-check("anon sees all 6 live offers", r.rows[0].n === 6);
+check("anon sees all live offers", liveOffers > 0 && r.rows[0].n === liveOffers);
 r = await as("anon", null, "select email from business_directory where slug='rise-and-reform'");
 check("anon reads directory view", r.rows.length === 1);
 let err = null;
@@ -95,9 +96,9 @@ r = await as("authenticated", u2, `select count(*)::int n from offer_analytics`)
 check("other user cannot read analytics", r.rows[0].n === 0);
 
 err = null;
-try { await as("anon", null, `insert into offer_analytics (offer_id, event_type) values ('00000000-0000-4000-8000-002000000001', 'redemption_recorded')`); } catch (e) { err = e; }
+try { await as("anon", null, `insert into offer_analytics (offer_id, event_type) values ('00000000-0000-4000-8000-002000000006', 'redemption_recorded')`); } catch (e) { err = e; }
 check("anon cannot forge redemptions", !!err);
-await as("anon", null, `insert into offer_analytics (offer_id, event_type) values ('00000000-0000-4000-8000-002000000001', 'view')`);
+await as("anon", null, `insert into offer_analytics (offer_id, event_type) values ('00000000-0000-4000-8000-002000000006', 'view')`);
 r = await db.query("select count(*)::int n from offer_analytics where event_type='view'");
 check("anon can record a view", r.rows[0].n === 1);
 

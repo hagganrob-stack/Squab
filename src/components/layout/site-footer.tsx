@@ -85,7 +85,6 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
           <p>© Squab Storage. Squab Connect is a community platform for Squab customers and tenants.</p>
-          <p>Content marked “Sample” is demonstration content.</p>
         </div>
       </div>
     </footer>

@@ -1,13 +1,9 @@
 /**
  * Starter content for Squab Connect.
  *
- * Partners and offers are REAL: taken from the earlier Squab Perks prototype
- * (squab-perks-go.base44.app), with descriptions, logos and photos taken from
- * each partner's own website. Confirm each partner is happy with the wording
- * and imagery before launch.
- *
- * Stories and events are SAMPLE content (isDemo: true, shown with a "Sample"
- * badge) to demonstrate the magazine and events pages until Squab writes its own.
+ * Site content for Squab Connect: businesses (descriptions, logos and photos
+ * from each business's own website), the perks confirmed by Squab, and Squab's
+ * news and events. There is no demonstration content.
  *
  * This file is also the source of supabase/seed.sql (npm run seed:generate).
  */
@@ -917,48 +913,56 @@ const biz = (slug: string) => {
 /* Offers (codes from the Squab Perks prototype)                       */
 /* ------------------------------------------------------------------ */
 
-const offer = (
+const realOffer = (
   n: number,
   slug: string,
-  title: string,
-  rewardLabel: string,
-  rewardType: Offer["rewardType"],
-  code: string,
+  o: Pick<Offer, "title" | "slug" | "rewardType" | "shortDescription" | "fullDescription" | "whatYouGet" | "howToRedeem" | "terms"> & {
+    rewardLabel: string;
+  },
 ): Offer => {
   const b = biz(slug);
   return {
     id: id(20, n),
     businessId: b.id,
-    title,
-    slug: `${slug}-${code.toLowerCase()}`,
-    shortDescription: `${title} at ${b.name}, exclusively for Squab customers.`,
-    fullDescription: `${b.description} Squab customers get ${title.charAt(0).toLowerCase()}${title.slice(1)} with the code below.`,
-    whatYouGet: [],
-    howToRedeem: `Show your code (or the QR code) at ${b.name}, or quote it when you book with them.`,
-    rewardType,
-    rewardLabel,
-    redemptionMethod: "code",
+    ...o,
+    redemptionMethod: "show",
     redemptionUrl: b.website,
-    redemptionCode: code,
-    terms: "",
     status: "published",
     featured: true,
-    createdAt: "2026-09-18T09:00:00Z",
+    createdAt: "2026-12-05T09:00:00Z",
     isDemo: false,
   };
 };
 
 export const offers: Offer[] = [
-  offer(1, "rise-and-reform", "Free first pilates session", "Free first session", "introductory", "RISEFREE"),
-  offer(2, "the-leamington-dog-field", "20% off your first booking", "20% off", "percentage", "LEAMDOG20"),
-  offer(3, "proper-golfing", "25% off your first lesson", "25% off", "percentage", "PROPER25"),
-  offer(4, "swim-in-a-tin", "15% off sessions", "15% off", "percentage", "SWIMTIN15"),
-  offer(5, "the-hide-cafe", "20% off any drink", "20% off", "percentage", "HIDE20"),
-  offer(6, "project-23", "30 minute personal training consultation", "Free consultation", "complimentary", "P23TRAIN30"),
+  realOffer(6, "project-23", {
+    title: "£10 off your first group class or 1-to-1 session",
+    slug: "project-23-10-off-first-session",
+    rewardType: "fixed",
+    rewardLabel: "£10 off",
+    shortDescription: "£10 off your first group class or 1-to-1 personal training session at Project 23.",
+    fullDescription:
+      "Personal training and small-group coaching at Project 23’s private gym in Leamington Spa. Squab customers get £10 off their first group class or 1-to-1 session.",
+    whatYouGet: ["£10 off your first group class", "or £10 off your first 1-to-1 session"],
+    howToRedeem: "Show this offer to Project 23, or mention Squab Connect when you book your first session.",
+    terms: "One use per new customer, on your first group class or 1-to-1 session.",
+  }),
+  realOffer(3, "proper-golfing", {
+    title: "5 hours of golf simulator hire for £99",
+    slug: "proper-golfing-5-hours-simulator-hire",
+    rewardType: "exclusive_rate",
+    rewardLabel: "£99 for 5 hours",
+    shortDescription: "5 hours of golf simulator hire at Proper Golfing for £99, usually £35 an hour.",
+    fullDescription:
+      "Book 5 hours in Proper Golfing’s indoor golf simulator studio for just £99. Simulator hire is usually £35 per hour, so that’s £175 worth of sim time.",
+    whatYouGet: ["5 hours of golf simulator hire", "Usually £35 per hour (£175)"],
+    howToRedeem: "Show this offer to Proper Golfing, or mention Squab Connect when you book your simulator hire.",
+    terms: "5 hours of simulator hire for £99. Usual price £35 per hour.",
+  }),
 ];
 
 /* ------------------------------------------------------------------ */
-/* Stories (sample copy — replace with Squab's own)                    */
+/* Stories                                                            */
 /* ------------------------------------------------------------------ */
 
 export const stories: Story[] = [
@@ -1160,64 +1164,6 @@ export const stories: Story[] = [
     ),
   },
   {
-    id: id(30, 1),
-    title: "Meet the businesses behind Squab Perks",
-    slug: "meet-the-businesses-behind-squab-perks",
-    standfirst: "Pilates, golf, swimming, coffee, a dog field and a private gym — here’s who’s offering something extra to Squab customers.",
-    heroImageUrl: "/images/partners/the-hide-cafe-cover.webp",
-    heroImageAlt: "Inside The Hide café at Squab Hall Farm",
-    authorName: "The Squab Connect team",
-    categoryId: cat("meet-the-community"),
-    format: "standard",
-    status: "published",
-    featured: false,
-    publishedAt: "2026-11-03T08:00:00Z",
-    isDemo: true,
-    body: doc(
-      p("Squab Perks brings together offers from businesses in and around the Squab community. Here’s a quick introduction to the first six."),
-      h2("Rise and Reform"),
-      p("Small-group Reformer Pilates across Leamington Spa, Rugby, Stratford-upon-Avon and Kenilworth. Squab customers get ", b("their first session free"), "."),
-      h2("The Leamington Dog Field"),
-      p("A bookable dog field at Squab Hall — ", b("20% off your first booking"), "."),
-      h2("Proper Golfing"),
-      p("Golf coaching for golfers over 45 with PGA Professional Julian Mellor — ", b("25% off your first lesson"), "."),
-      h2("Swim in a Tin"),
-      p("Private, personalised swimming, with or without a coach — ", b("15% off sessions"), "."),
-      h2("The Hide Cafe"),
-      p("The café at Squab Hall Farm — ", b("20% off any drink"), "."),
-      h2("Project 23"),
-      p("Personal training at a private gym in Leamington Spa — ", b("a free 30-minute consultation"), "."),
-      cta("See all Squab Perks", "/perks"),
-    ),
-  },
-  {
-    id: id(30, 2),
-    title: "Introducing Squab Connect",
-    slug: "introducing-squab-connect",
-    standfirst: "One place for offers, local businesses, news and events from across the Squab community.",
-    heroImageUrl: "/images/partners/the-hide-cafe-gathering.webp",
-    heroImageAlt: "People chatting over coffee at The Hide café",
-    authorName: "The Squab Connect team",
-    categoryId: cat("squab-news"),
-    format: "standard",
-    status: "published",
-    featured: false,
-    publishedAt: "2026-11-01T08:00:00Z",
-    isDemo: true,
-    body: doc(
-      p(i("Sample copy — to be replaced with Squab’s own announcement.")),
-      p("Squab Connect is a new home for the Squab community. Browse exclusive perks from local businesses, find out who’s around you and keep up with news and events."),
-      h2("What you can do"),
-      ul(
-        [b("Use Squab Perks"), " — show a code at the business or use it when you book."],
-        [b("Discover local businesses"), " in the directory."],
-        [b("Come along to an event"), " and meet people face to face."],
-      ),
-      p("Run a business and want to offer something to Squab customers? ", a("Find out how to take part", "/about#businesses"), "."),
-      cta("Explore Squab Perks", "/perks"),
-    ),
-  },
-  {
     id: id(30, 3),
     title: "Squab Networking is back",
     slug: "squab-networking-is-back",
@@ -1241,7 +1187,7 @@ export const stories: Story[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Events (sample)                                                     */
+/* Events                                                             */
 /* ------------------------------------------------------------------ */
 
 export const events: CommunityEvent[] = [

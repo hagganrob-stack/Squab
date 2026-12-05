@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ConfettiBurst } from "./confetti";
 import { Check, Copy, ExternalLink, Mail, Phone, Smartphone, X } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -140,7 +141,7 @@ function RevealCode(props: Props & { onReveal: () => void; onShop: () => void })
       >
         <Smartphone aria-hidden /> Show at the counter
       </Button>
-      {showing && <ShowScreen {...props} onClose={() => setShowing(false)} />}
+      {showing && createPortal(<ShowScreen {...props} onClose={() => setShowing(false)} />, document.body)}
       {url && (
         <ButtonLink href={url} external variant="secondary" size="lg" className="w-full" onClick={onShop}>
           Book or visit website <ExternalLink aria-hidden />
@@ -158,7 +159,7 @@ function ShowOffer(props: Props) {
         <Smartphone aria-hidden /> Show this offer
       </Button>
       <p className="text-center text-sm text-stone-muted">Open this screen and show it to {props.businessName}.</p>
-      {open && <ShowScreen {...props} onClose={() => setOpen(false)} />}
+      {open && createPortal(<ShowScreen {...props} onClose={() => setOpen(false)} />, document.body)}
     </>
   );
 }
@@ -187,7 +188,7 @@ function ShowScreen({ offerTitle, rewardLabel, businessName, code, onClose }: Pr
   }, [code]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Offer redemption screen" className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-squab-500 text-ink">
+    <div role="dialog" aria-modal="true" aria-label="Offer redemption screen" className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-squab-500 text-ink">
       <div className="flex items-center justify-between p-4">
         <span className="rounded-lg bg-white px-2 py-1.5"><Wordmark /></span>
         <button autoFocus onClick={onClose} className="grid size-11 place-items-center rounded-full bg-ink/10 hover:bg-ink/20" aria-label="Close">
