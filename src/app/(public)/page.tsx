@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 import { Hero } from "@/components/homepage/hero";
@@ -119,7 +120,14 @@ export default async function HomePage() {
         <Section aria-labelledby="event-heading" className="pt-0 sm:pt-0">
           <div className="overflow-hidden rounded-[var(--radius-panel)] bg-black text-white lg:grid lg:grid-cols-2">
             <div className="relative">
-              <Media src={nextEvent.imageUrl} alt="" ratio="16/9" tone="rose" rounded={false} className="h-full lg:aspect-auto!" label="Event photo" />
+              {nextEvent.imageUrl ? (
+                <div className="relative isolate aspect-video h-full overflow-hidden lg:aspect-auto">
+                  <Image src={nextEvent.imageUrl} alt="" fill aria-hidden sizes="50vw" className="-z-10 scale-110 object-cover opacity-60 blur-2xl" />
+                  <Image src={nextEvent.imageUrl} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain p-4 sm:p-6" />
+                </div>
+              ) : (
+                <Media src={nextEvent.imageUrl} alt="" ratio="16/9" tone="rose" rounded={false} className="h-full lg:aspect-auto!" label="Event photo" />
+              )}
               {nextEvent.isDemo && <SampleBadge className="absolute right-4 top-4" />}
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">

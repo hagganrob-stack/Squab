@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CalendarDays, Check, Clock, ExternalLink, Mail, MapPin, Users } from "lucide-react";
+import { CalendarDays, CalendarPlus, Check, Clock, Download, ExternalLink, Mail, MapPin, Users } from "lucide-react";
+import { calendarLinks } from "@/lib/calendar";
+import { siteUrl } from "@/lib/utils";
 import { BusinessCard } from "@/components/businesses/business-card";
 import { BackLink } from "@/components/shared/breadcrumb";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -33,6 +35,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const [event, events, businesses] = await Promise.all([getEventBySlug(slug), getEvents(), getBusinesses()]);
   if (!event) notFound();
   const isPast = events.past.some((e) => e.id === event.id);
+  const cal = calendarLinks(event, siteUrl(`/events/${event.slug}`));
   const related = businesses.filter((b) => event.relatedBusinessIds.includes(b.id));
 
   return (
@@ -115,6 +118,19 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                     {event.registrationLabel ?? "Register to attend"} <ExternalLink aria-hidden />
                   </ButtonLink>
                 )
+              )}
+              {!isPast && (
+                <div className="rounded-xl bg-paper p-3">
+                  <p className="flex items-center gap-2 px-1 text-sm font-bold"><CalendarPlus aria-hidden className="size-4 text-squab-700" /> Add to your calendar</p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <a href={cal.google} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-white px-3 py-2 text-center text-sm font-semibold ring-1 ring-line hover:ring-ink/30">
+                      Google<span className="sr-only"> Calendar (opens in a new tab)</span>
+                    </a>
+                    <a href={cal.ics} download={cal.filename} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold ring-1 ring-line hover:ring-ink/30">
+                      <Download aria-hidden className="size-3.5" /> Apple / Outlook
+                    </a>
+                  </div>
+                </div>
               )}
               {event.contactEmail && (
                 <ButtonLink href={`mailto:${event.contactEmail}`} variant="secondary" size="lg" className="w-full">

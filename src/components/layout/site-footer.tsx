@@ -43,8 +43,8 @@ const columns: { title: string; links: { href: string; label: string; external?:
 export function SiteFooter() {
   return (
     <footer className="bg-black pb-24 text-white/80 lg:pb-0">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
-        <div className="max-w-xs">
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="col-span-2 max-w-xs lg:col-span-1">
           <Wordmark inverted />
           <p className="mt-4 text-sm leading-relaxed text-white/65">
             The digital home of the Squab community — offers, businesses, stories and events from the people around you.

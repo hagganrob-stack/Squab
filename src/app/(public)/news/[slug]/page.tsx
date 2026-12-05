@@ -62,6 +62,7 @@ export default async function StoryPage({ params }: PageProps<"/news/[slug]">) {
           ...(story.heroImageUrl ? { image: [story.heroImageUrl] } : {}),
         }}
       />
+      <div aria-hidden className="reading-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left bg-squab-500" />
       <article>
         <header className="container-page max-w-4xl pt-6 text-center">
           <div className="text-left"><BackLink href="/news" label="News" /></div>
