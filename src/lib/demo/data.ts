@@ -964,6 +964,31 @@ export const offers: Offer[] = [
     howToRedeem: "Show code SQUAB99 at Proper Golfing, or quote it when you book your simulator hire.",
     terms: "5 hours of simulator hire for £99. Usual price £35 per hour.",
   }),
+  {
+    ...realOffer(7, "youneek-productions", {
+      title: "£100 off a 2-hour studio filming package",
+      slug: "youneek-productions-100-off-studio-filming",
+      rewardType: "fixed",
+      rewardLabel: "£100 off",
+      code: "SQUAB100",
+      shortDescription: "YouNeek Productions’ 2-hour studio filming package for £595 + VAT, usually £695 + VAT.",
+      fullDescription:
+        "Two hours of filming in YouNeek Productions’ award-winning studio at Squab Hall Farm, with a camera operator, three sets and everything you need to look your best on camera. Squab Connect members get £100 off the introduction package: £595 + VAT instead of £695 + VAT.",
+      whatYouGet: [
+        "2 hours of filming in the studio",
+        "Camera operator, with up to 3 cameras",
+        "3 sets",
+        "Lighting, audio and props",
+        "All furniture and decor included",
+        "Exclusive use of the studio",
+        "Raw footage for your own use, or for YouNeek’s editors to assemble",
+      ],
+      howToRedeem: "Quote code SQUAB100 when you ask YouNeek Productions for a quote for the studio filming package.",
+      terms:
+        "£595 + VAT for the 2-hour introduction package (usually £695 + VAT). Editing isn’t included in the package, but YouNeek can quote for it if you’d like it.",
+    }),
+    redemptionUrl: "https://youneekproductions.co.uk/studio/",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
