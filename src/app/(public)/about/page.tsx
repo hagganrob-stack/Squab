@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Store, Tag } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -131,6 +132,37 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
+
+        <figure className="mt-14">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-squab-300">Squab&rsquo;s journey</p>
+              <h3 className="mt-2 text-2xl font-extrabold sm:text-3xl">The story on our reception wall</h3>
+            </div>
+            <a
+              href="/images/squab/squabs-journey-board.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white"
+            >
+              View full size <ArrowUpRight aria-hidden className="size-4" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+          <a href="/images/squab/squabs-journey-board.webp" target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-white/10">
+            <Image
+              src="/images/squab/squabs-journey-board.webp"
+              alt="Squab’s Journey: an illustrated timeline on a brick wall, from Idris and Margaret Evans arriving at Squab Hall in 1933, through dairy and poultry farming, the first self store in 2007, removals and van hire, new sites from Daventry to Warwick, The Hide café in 2022, and awards including Best Independent Self Storage 2023"
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </a>
+          <figcaption className="mt-3 text-sm text-white/60">
+            An AI-generated rendering of the hand-painted board by Alice May Artwork that hangs in Squab&rsquo;s reception.
+          </figcaption>
+        </figure>
       </Section>
 
       <Section aria-labelledby="what">
