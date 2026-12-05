@@ -918,14 +918,17 @@ const realOffer = (
   slug: string,
   o: Pick<Offer, "title" | "slug" | "rewardType" | "shortDescription" | "fullDescription" | "whatYouGet" | "howToRedeem" | "terms"> & {
     rewardLabel: string;
+    code: string;
   },
 ): Offer => {
   const b = biz(slug);
+  const { code, ...details } = o;
   return {
     id: id(20, n),
     businessId: b.id,
-    ...o,
-    redemptionMethod: "show",
+    ...details,
+    redemptionMethod: "code",
+    redemptionCode: code,
     redemptionUrl: b.website,
     status: "published",
     featured: true,
@@ -940,11 +943,12 @@ export const offers: Offer[] = [
     slug: "project-23-10-off-first-session",
     rewardType: "fixed",
     rewardLabel: "£10 off",
+    code: "SQUAB10",
     shortDescription: "£10 off your first group class or 1-to-1 personal training session at Project 23.",
     fullDescription:
       "Personal training and small-group coaching at Project 23’s private gym in Leamington Spa. Squab customers get £10 off their first group class or 1-to-1 session.",
     whatYouGet: ["£10 off your first group class", "or £10 off your first 1-to-1 session"],
-    howToRedeem: "Show this offer to Project 23, or mention Squab Connect when you book your first session.",
+    howToRedeem: "Show code SQUAB10 at Project 23, or quote it when you book your first session.",
     terms: "One use per new customer, on your first group class or 1-to-1 session.",
   }),
   realOffer(3, "proper-golfing", {
@@ -952,11 +956,12 @@ export const offers: Offer[] = [
     slug: "proper-golfing-5-hours-simulator-hire",
     rewardType: "exclusive_rate",
     rewardLabel: "£99 for 5 hours",
+    code: "SQUAB99",
     shortDescription: "5 hours of golf simulator hire at Proper Golfing for £99, usually £35 an hour.",
     fullDescription:
       "Book 5 hours in Proper Golfing’s indoor golf simulator studio for just £99. Simulator hire is usually £35 per hour, so that’s £175 worth of sim time.",
     whatYouGet: ["5 hours of golf simulator hire", "Usually £35 per hour (£175)"],
-    howToRedeem: "Show this offer to Proper Golfing, or mention Squab Connect when you book your simulator hire.",
+    howToRedeem: "Show code SQUAB99 at Proper Golfing, or quote it when you book your simulator hire.",
     terms: "5 hours of simulator hire for £99. Usual price £35 per hour.",
   }),
 ];

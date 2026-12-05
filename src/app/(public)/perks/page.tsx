@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const steps = [
   { icon: Search, title: "Pick a perk", body: "Browse offers from businesses around Squab." },
-  { icon: Smartphone, title: "Show your perk", body: "Show it on your phone or mention Squab Connect when you book." },
+  { icon: Smartphone, title: "Get your code", body: "Show it at the counter or quote it when you book." },
   { icon: Sparkles, title: "Enjoy", body: "No points, no sign-up — just good offers." },
 ];
 
