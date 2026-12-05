@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 const stats = [
   ["3", "indoor courts"],
-  ["7am–11pm", "seven days a week"],
+  ["6am–10pm", "seven days a week"],
   ["Pro shop", "refreshments & changing rooms"],
 ] as const;
 
