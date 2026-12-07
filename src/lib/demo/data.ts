@@ -1271,6 +1271,36 @@ export const stories: Story[] = [
 
 export const events: CommunityEvent[] = [
   {
+    id: id(40, 10),
+    title: "The Squab Christmas Jumper Social",
+    slug: "squab-christmas-jumper-social-2026",
+    summary: "A festive drop-in for Squab’s commercial customers: coffee, mince pies, mulled wine and beers in The Hideaway, with a prize for the best Christmas jumper.",
+    description: [
+      "As a thank you for being part of the Squab community, we’re inviting all our commercial customers to a festive afternoon in The Hideaway.",
+      "There’ll be coffee, mince pies, mulled wine and beers, plenty of Christmas music and a good festive atmosphere. There’s no need to book or stay for the whole thing: just drop in any time between 3pm and 5pm and take a break from your desk.",
+      "It’s also Christmas Jumper Day, so dig out your most outrageous, ridiculous or spectacular festive knitwear. There’s a prize for the best jumper.",
+      "No work talk required. Just good company and a festive catch-up with fellow customers.",
+    ],
+    expect: [
+      "Coffee and mince pies",
+      "Mulled wine and beers",
+      "Christmas music",
+      "A prize for the best Christmas jumper",
+      "Drop in any time, no need to book",
+    ],
+    whoShouldAttend: "All Squab commercial customers.",
+    imageUrl: "/images/events/christmas-jumper-social-2026.webp",
+    startsAt: "2026-12-10T15:00:00Z",
+    endsAt: "2026-12-10T17:00:00Z",
+    venue: "The Hideaway, Squab",
+    address: "Harbury Lane, Bishops Tachbrook, Leamington Spa CV33 9QB",
+    fullyBooked: false,
+    status: "published",
+    featured: true,
+    relatedBusinessIds: [],
+    isDemo: false,
+  },
+  {
     id: id(40, 5),
     title: "Leamington Christmas Tree Festival 2026",
     slug: "leamington-christmas-tree-festival-2026",
