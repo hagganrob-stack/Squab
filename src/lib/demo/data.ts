@@ -251,6 +251,7 @@ export const businesses: Business[] = [
     services: ["Removals"],
     website: "https://squab.co.uk/",
     logoUrl: img("squab-removals-logo.png"),
+    coverImageUrl: "/images/squab/removals-lorry.webp",
     social: {},
     location: "Squab Hall",
     featured: false,
