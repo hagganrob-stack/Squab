@@ -68,6 +68,32 @@ function Node({ node }: { node: RichNode }) {
           />
         </figure>
       );
+    case "video": {
+      // Only self-hosted files from /public are allowed.
+      const src = node.attrs.src;
+      if (!src.startsWith("/") || src.startsWith("//")) return null;
+      const poster = node.attrs.poster?.startsWith("/") ? node.attrs.poster : undefined;
+      return (
+        <figure className="my-10">
+          <video
+            className={
+              node.attrs.portrait
+                ? "mx-auto block aspect-[9/16] w-full max-w-sm rounded-[var(--radius-card)] bg-ink object-cover"
+                : "block aspect-video w-full rounded-[var(--radius-card)] bg-ink object-cover"
+            }
+            src={src}
+            poster={poster}
+            controls
+            playsInline
+            preload="none"
+            aria-label={node.attrs.title}
+          />
+          {node.attrs.caption && (
+            <figcaption className={`mt-3 text-sm text-stone-muted ${node.attrs.portrait ? "text-center" : ""}`}>{node.attrs.caption}</figcaption>
+          )}
+        </figure>
+      );
+    }
     case "ctaButton": {
       const href = safeHref(node.attrs.href);
       const cls = buttonVariants({ size: "lg" });

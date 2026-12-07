@@ -15,7 +15,7 @@ import type {
   Offer,
   Story,
 } from "../../types/content";
-import { a, b, cta, doc, h2, h3, i, img as image, p, quote, ul } from "./rich.ts";
+import { a, b, cta, doc, h2, h3, i, img as image, p, quote, ul, video } from "./rich.ts";
 
 const id = (group: number, n: number) =>
   `00000000-0000-4000-8000-${String(group).padStart(4, "0")}${String(n).padStart(8, "0")}`;
@@ -1014,6 +1014,11 @@ export const stories: Story[] = [
     body: doc(
       p("Squab sponsored this year’s Leamington Christmas Tree Festival at All Saints’ Parish Church, and we had a tree of our own among the 60 or so on display."),
       p("Jess and Daniela from the Squab team decorated it, and made many of the ornaments by hand. The idea was to use the tree to show where Squab came from and what it is today."),
+      video("/videos/news/squab-tree-festival.mp4", "A walk around the Squab tree at the Leamington Christmas Tree Festival", {
+        poster: "/images/news/squab-tree-festival-video-poster.webp",
+        caption: "A walk around the tree at All Saints’ Church.",
+        portrait: true,
+      }),
       h2("Getting started"),
       p("Every tree starts the same way: a real spruce in a hessian sack."),
       image("A bare spruce tree in a hessian sack at All Saints’ Church, before decorating", "Our tree before decorating.", "/images/news/tree54-bare.webp"),

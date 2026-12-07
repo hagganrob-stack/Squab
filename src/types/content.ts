@@ -131,6 +131,7 @@ export type RichNode =
   | { type: "pullQuote"; attrs: { text: string; cite?: string } }
   | { type: "image"; attrs: { src?: string; alt: string; caption?: string } }
   | { type: "youtube"; attrs: { videoId: string; title: string } }
+  | { type: "video"; attrs: { src: string; poster?: string; title: string; caption?: string; portrait?: boolean } }
   | { type: "ctaButton"; attrs: { label: string; href: string } }
   | { type: "hardBreak" };
 

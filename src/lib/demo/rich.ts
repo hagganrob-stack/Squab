@@ -43,6 +43,11 @@ export const img = (alt: string, caption?: string, src?: string): RichNode => ({
   type: "image",
   attrs: { alt, ...(caption ? { caption } : {}), ...(src ? { src } : {}) },
 });
+/** A self-hosted video file from /public (e.g. "/videos/news/clip.mp4"). */
+export const video = (src: string, title: string, opts: { poster?: string; caption?: string; portrait?: boolean } = {}): RichNode => ({
+  type: "video",
+  attrs: { src, title, ...opts },
+});
 export const cta = (label: string, href: string): RichNode => ({
   type: "ctaButton",
   attrs: { label, href },

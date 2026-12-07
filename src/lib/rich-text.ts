@@ -8,6 +8,7 @@ export function plainText(node: RichNode): string {
       return ` ${node.attrs.text} `;
     case "image":
     case "youtube":
+    case "video":
     case "ctaButton":
     case "hardBreak":
       return " ";
