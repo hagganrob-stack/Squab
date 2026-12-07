@@ -206,12 +206,6 @@
 }
 .twinkle { animation: twinkle 2s ease-in-out infinite; }
 
-/* Christmas jumper knit strip drifting sideways (see components/events/knit-strip.tsx) */
-@keyframes knit-drift {
-  from { background-position-x: 0; }
-  to { background-position-x: calc(var(--knit-tile) * -1); }
-}
-.knit-drift { animation: knit-drift 6s linear infinite; }
 
 /* Reading progress bar on news articles */
 @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

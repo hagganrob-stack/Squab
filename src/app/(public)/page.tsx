@@ -11,7 +11,6 @@ import { OfferCard } from "@/components/perks/offer-card";
 import { FeatureStoryCard, StoryCard } from "@/components/stories/story-card";
 import { DateTile } from "@/components/events/event-card";
 import { FairyLights, isFestiveEvent } from "@/components/events/fairy-lights";
-import { KnitStrip } from "@/components/events/knit-strip";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo, Media } from "@/components/ui/media";
 import { SampleBadge } from "@/components/ui/badge";
@@ -155,7 +154,6 @@ export default async function HomePage() {
                 </ButtonLink>
               </div>
             </div>
-            {isFestiveEvent(nextEvent) && <KnitStrip cell={4} className="lg:col-span-2" />}
           </div>
         </Section>
       )}

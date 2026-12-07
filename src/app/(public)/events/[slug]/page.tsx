@@ -8,7 +8,6 @@ import { BackLink } from "@/components/shared/breadcrumb";
 import { Snowfall } from "@/components/shared/snowfall";
 import { EventCountdown } from "@/components/events/event-countdown";
 import { FairyLights, isFestiveEvent } from "@/components/events/fairy-lights";
-import { KnitStrip } from "@/components/events/knit-strip";
 import { JsonLd } from "@/components/shared/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { SampleBadge } from "@/components/ui/badge";
@@ -62,7 +61,6 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           ...(event.imageUrl ? { image: [event.imageUrl] } : {}),
         }}
       />
-      {festive && <KnitStrip cell={5} />}
       <div className="container-page pt-6"><BackLink href="/events" label="All events" /></div>
       <article className="container-page grid gap-10 pb-16 pt-6 lg:grid-cols-[1fr_380px] lg:gap-14">
         <div>
