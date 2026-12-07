@@ -21,6 +21,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Squab Connect", statusBarStyle: "default" },
   formatDetection: { telephone: false },
+  // Internal platform: never index any page.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
 };
 
 export const viewport: Viewport = {
