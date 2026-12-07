@@ -199,6 +199,13 @@
   100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); opacity: 0; }
 }
 
+/* Fairy lights on festive events (see components/events/fairy-lights.tsx) */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.35; filter: brightness(0.7); }
+}
+.twinkle { animation: twinkle 2s ease-in-out infinite; }
+
 /* Reading progress bar on news articles */
 @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @supports (animation-timeline: scroll()) {

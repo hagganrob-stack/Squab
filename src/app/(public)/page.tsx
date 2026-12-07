@@ -10,6 +10,7 @@ import { isChristmasSeason } from "@/lib/season";
 import { OfferCard } from "@/components/perks/offer-card";
 import { FeatureStoryCard, StoryCard } from "@/components/stories/story-card";
 import { DateTile } from "@/components/events/event-card";
+import { FairyLights, isFestiveEvent } from "@/components/events/fairy-lights";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo, Media } from "@/components/ui/media";
 import { SampleBadge } from "@/components/ui/badge";
@@ -128,6 +129,7 @@ export default async function HomePage() {
               ) : (
                 <Media src={nextEvent.imageUrl} alt="" ratio="16/9" tone="rose" rounded={false} className="h-full lg:aspect-auto!" label="Event photo" />
               )}
+              {isFestiveEvent(nextEvent) && <FairyLights />}
               {nextEvent.isDemo && <SampleBadge className="absolute right-4 top-4" />}
             </div>
             <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">

@@ -5,6 +5,9 @@ import { calendarLinks } from "@/lib/calendar";
 import { siteUrl } from "@/lib/utils";
 import { BusinessCard } from "@/components/businesses/business-card";
 import { BackLink } from "@/components/shared/breadcrumb";
+import { Snowfall } from "@/components/shared/snowfall";
+import { EventCountdown } from "@/components/events/event-countdown";
+import { FairyLights, isFestiveEvent } from "@/components/events/fairy-lights";
 import { JsonLd } from "@/components/shared/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { SampleBadge } from "@/components/ui/badge";
@@ -37,9 +40,12 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const isPast = events.past.some((e) => e.id === event.id);
   const cal = calendarLinks(event, siteUrl(`/events/${event.slug}`));
   const related = businesses.filter((b) => event.relatedBusinessIds.includes(b.id));
+  const festive = !isPast && isFestiveEvent(event);
+  const oneDay = !isMultiDay(event) && !event.timeTbc;
 
   return (
     <>
+      {festive && <Snowfall count={70} />}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -58,8 +64,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <div className="container-page pt-6"><BackLink href="/events" label="All events" /></div>
       <article className="container-page grid gap-10 pb-16 pt-6 lg:grid-cols-[1fr_380px] lg:gap-14">
         <div>
-          <div className="relative">
+          <div className="relative overflow-hidden rounded-[var(--radius-panel)]">
             <Media src={event.imageUrl} alt={event.title} ratio="16/9" tone="rose" priority sizes="(min-width: 1024px) 60vw, 100vw" label="Event photo" className="rounded-[var(--radius-panel)]" />
+            {festive && <FairyLights />}
             {event.isDemo && <SampleBadge className="absolute right-4 top-4" />}
           </div>
           <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-squab-700">{isPast ? "Past event" : "Upcoming event"}</p>
@@ -99,7 +106,10 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           )}
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          {festive && oneDay && (
+            <EventCountdown startsAt={event.startsAt} endsAt={event.endsAt} endLabel={eventTimes(event).split(/\s*–\s*/).pop() ?? ""} />
+          )}
           <div className="rounded-[var(--radius-panel)] bg-white p-6 shadow-lift ring-1 ring-line">
             <ul className="space-y-4">
               <li className="flex gap-3"><CalendarDays aria-hidden className="mt-0.5 size-5 text-squab-700" />{isMultiDay(event) ? (<span><span className="block font-semibold">{formatWeekday(event.startsAt)} {formatDate(event.startsAt).replace(/ \d{4}$/, "")} –</span>{formatWeekday(event.endsAt)} {formatDate(event.endsAt)}</span>) : (<span><span className="block font-semibold">{formatWeekday(event.startsAt)}</span>{formatDate(event.startsAt)}</span>)}</li>
